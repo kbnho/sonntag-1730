@@ -1,0 +1,103 @@
+:root{--rot:#e3172a;--tief:#8d0612;--nacht:#06080f;--kreide:#f3f1ec;--grau:#a9adb8;
+  --schild:"DIN Condensed","DINCondensed-Bold","Avenir Next Condensed","Arial Narrow",sans-serif;
+  --text:"Avenir Next",-apple-system,"Helvetica Neue",sans-serif;
+  --o:env(safe-area-inset-top,0px);--u:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#000;color:var(--kreide);font-family:var(--text);overflow:hidden;overscroll-behavior:none;-webkit-text-size-adjust:100%}
+body{position:fixed;inset:0;-webkit-user-select:none;user-select:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--kreide);outline-offset:4px}
+[hidden]{display:none!important}
+
+#buehne,#buehne video{position:absolute;inset:0;width:100%;height:100%}
+#buehne video{object-fit:cover;opacity:0;transition:opacity .35s linear,filter .8s ease,transform 1.2s ease}
+#buehne video.an{opacity:1}
+#buehne.dunkel video.an{filter:brightness(.26) blur(9px);transform:scale(1.06)}
+#buehne video.standbild{animation:fahrt 5s ease-out both}
+@keyframes fahrt{from{transform:scale(1.16)}to{transform:scale(1)}}
+
+main,.szene{position:absolute;inset:0}
+.szene{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  padding:calc(24px + var(--o)) 24px calc(24px + var(--u));opacity:0;visibility:hidden;transition:opacity .6s ease,visibility 0s .6s}
+.szene.an{opacity:1;visibility:visible;transition:opacity .6s ease}
+.durch{pointer-events:none}.durch.an button{pointer-events:auto}
+
+#start{background:#000;width:100%}
+#start .satz{font-size:clamp(25px,7.4vw,34px);line-height:1.32;font-weight:500;max-width:11.5em;animation:auf 1.8s .3s both}
+#start .tipp{margin-top:44px;font-size:16px;color:var(--grau);animation:auf 1.4s 1.9s both}
+@keyframes auf{from{opacity:0}to{opacity:1}}
+
+.knopf{min-height:54px;padding:0 30px;border-radius:6px;background:var(--rot);color:#fff;font-weight:600;font-size:18px;animation:auf .5s both}
+.knopf:active{background:var(--tief)}
+.knopf.leise{background:rgba(255,255,255,.13)}
+.textknopf{min-height:48px;padding:0 16px;margin-top:6px;color:var(--grau);font-size:16px;text-decoration:underline;text-underline-offset:4px}
+#weiter{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(40px + var(--u));z-index:4}
+
+/* Aufstellung */
+#elf .kopf{position:absolute;top:calc(48px + var(--o));font-size:18px;color:var(--grau);transition:opacity .4s}
+.trikotplatz{width:min(74vw,42vh,330px);aspect-ratio:320/340;filter:drop-shadow(0 26px 34px rgba(0,0,0,.6))}
+#trikot{width:100%;height:100%;overflow:visible}
+#trikot text{font-family:var(--schild);font-weight:700;fill:#fff}
+#tName{font-size:35px;letter-spacing:.03em}
+#tNr{font-size:166px}
+.vor{margin-top:26px;font-size:21px;color:var(--grau);min-height:1.3em}
+.nach{font-family:var(--schild);font-weight:700;font-size:clamp(56px,18vw,86px);line-height:.95;text-transform:uppercase;min-height:.95em;margin-top:.34em}   /* Platz für Akzente wie in FERNÁNDEZ */
+#elf .knopf{margin-top:24px}
+.pointe{margin-top:4px;font-size:clamp(23px,6.7vw,30px);font-weight:600;line-height:1.25;animation:pointe .7s cubic-bezier(.16,1,.3,1) both}
+@keyframes pointe{from{opacity:0;transform:translateY(12px)}}
+.wurf .trikotplatz{animation:wurf .42s cubic-bezier(.16,1,.3,1) both}
+.wurf .nach{animation:ruf .34s .1s cubic-bezier(.16,1,.3,1) both}
+@keyframes wurf{from{transform:translateY(26px) scale(.86) rotate(-4deg);opacity:0}}
+@keyframes ruf{from{transform:scale(1.35);opacity:0}}
+#elf.stille .trikotplatz,#elf.stille .nach{opacity:0;transition:opacity .5s}
+#elf.stille .vor{font-size:clamp(23px,6.6vw,30px);line-height:1.35;color:var(--kreide);position:absolute;top:44%;max-width:13em}
+#elf.johanna .trikotplatz{width:min(84vw,47vh,380px);animation:wurf .9s cubic-bezier(.16,1,.3,1) both}
+#elf.johanna .nach{font-size:clamp(70px,23.5vw,116px)}
+#elf.johanna .vor{color:var(--kreide)}
+
+.bund{fill:#0b0b0c}
+/* Johanna ist Torhüterin: schwarzes Trikot, rote Nummer, rote Bündchen, heller Rand gegen den dunklen Hintergrund */
+.johanna #stoff stop:nth-child(1){stop-color:#101116}.johanna #stoff stop:nth-child(2){stop-color:#24262e}
+.johanna #stoff stop:nth-child(3){stop-color:#2b2d36}.johanna #stoff stop:nth-child(4){stop-color:#0e0f13}
+.johanna .stoff{stroke:#5b5f6d;stroke-width:1.6}.johanna .bund{fill:var(--rot)}
+.johanna #tNr{fill:#f0283b!important}
+#elf.johanna .trikotplatz{filter:drop-shadow(0 0 42px rgba(227,23,42,.5))}
+
+/* Rubbellos */
+#los h2{font-family:var(--schild);font-weight:700;font-size:clamp(38px,11.5vw,54px);line-height:1;margin-bottom:22px}
+.ticket{position:relative;width:min(86vw,360px);aspect-ratio:3/4.05;max-height:62vh;background:var(--kreide);color:#14151a;
+  -webkit-mask:radial-gradient(circle 13px at 0 66%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 13px at 100% 66%,#0000 98%,#000) right/51% 100% no-repeat;
+  mask:radial-gradient(circle 13px at 0 66%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 13px at 100% 66%,#0000 98%,#000) right/51% 100% no-repeat}
+.inhalt{position:absolute;inset:0;padding:8% 9%;display:flex;flex-direction:column;text-align:left}
+.wett{font-size:15px;color:#565a66}
+.heim,.gast{font-family:var(--schild);font-weight:700;font-size:clamp(37px,11.2vw,49px);line-height:.98}
+.heim{color:#c50e1f;margin-top:10px}.gegen{font-size:17px;margin:5px 0 7px;color:#565a66}
+dl{margin-top:auto;height:34%;border-top:2px dashed #b9b6ae;display:grid;grid-template-columns:1.35fr 1fr;align-content:center;row-gap:9px;padding-top:8px}
+dt{font-size:14px;color:#565a66}dd{font-family:var(--schild);font-weight:700;font-size:28px;line-height:1.05;margin:0}
+#folie{position:absolute;inset:0;width:100%;height:100%;touch-action:none;transition:opacity .7s}
+#folie.weg{opacity:0;pointer-events:none}
+.hinweis{margin-top:20px;font-size:17px;color:var(--grau);min-height:1.4em}
+#los .knopf{margin-top:20px}
+
+#platzinfo{justify-content:flex-start;background:linear-gradient(rgba(4,6,12,.82),rgba(4,6,12,.55) 20%,transparent 36%);padding-top:calc(64px + var(--o));font-family:var(--schild);font-weight:700;font-size:clamp(36px,11vw,50px);line-height:1.06;text-shadow:0 2px 18px rgba(0,0,0,.75)}
+
+/* Abschluss */
+#ende{justify-content:flex-end;padding:0}
+.unten{width:100%;padding:96px 24px calc(28px + var(--u));background:linear-gradient(transparent,rgba(4,6,12,.84) 46%,rgba(4,6,12,.94))}
+.warten{font-family:var(--schild);font-weight:700;font-size:clamp(32px,9.4vw,44px);line-height:1.05}
+.uhr{display:flex;justify-content:center;gap:20px;margin:16px 0 22px}
+.uhr div{min-width:52px}.uhr b{display:block;font-family:var(--schild);font-size:42px;line-height:1;font-variant-numeric:tabular-nums}
+.uhr span{font-size:14px;color:var(--grau)}
+#brief{background:rgba(4,6,12,.93);overflow-y:auto;z-index:3}
+/* nie breiter als der Bildstreifen (9:16) dahinter, auch im breiten Fenster */
+.blatt{width:min(100%,max(270px,56.25vh - 72px));max-width:20em;text-align:left;text-wrap:pretty;font-size:clamp(18px,min(5.1vw,2.7vh),22px);line-height:1.5;margin-bottom:34px;-webkit-user-select:text;user-select:text}
+.blatt p+p{margin-top:.85em}.blatt .gruss{font-weight:600}
+
+#konfetti,#blitz{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+#blitz{background:#fff;opacity:0}#blitz.an{animation:blitz .9s ease-out}
+@keyframes blitz{0%{opacity:.9}100%{opacity:0}}
+@media (min-width:600px){#buehne video{object-fit:contain}}
+@media (max-height:640px){.ticket{max-height:58vh}#los h2{margin-bottom:12px}.hinweis{margin-top:10px}.trikotplatz{width:36vh}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important}#blitz{display:none}}
+
+.nachweis{margin:14px 0 0;font-size:11px;opacity:.45;text-align:center}

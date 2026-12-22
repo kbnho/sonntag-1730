@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="format-detection" content="telephone=no, date=no">
+<meta name="theme-color" content="#000000">
+<title>Für dich · elevenlabs.io</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css?v=9">
+</head>
+<body>
+<div id="buehne" aria-hidden="true">
+  <video id="v1" muted playsinline preload="auto" poster="media/szene1.jpg?v=9" src="media/szene1_tunnel.mp4?v=9"></video>
+  <video id="v3" muted playsinline preload="metadata" poster="media/szene3.jpg?v=9" src="media/szene3_raus.mp4?v=9"></video>
+  <video id="v5" muted playsinline preload="none" poster="media/szene5.jpg?v=9" src="media/szene5_platz.mp4?v=9"></video>
+</div>
+
+<main>
+  <button id="start" class="szene an" type="button">
+    <span class="satz">Heute spielen wieder unsere&nbsp;Jungs&nbsp;…</span>
+    <span class="tipp">Ton an und tippen</span>
+  </button>
+
+  <section id="elf" class="szene" aria-live="polite">
+    <p class="kopf">Für unsere Jungs spielen heute</p>
+    <div class="trikotplatz">
+      <svg id="trikot" viewBox="0 0 320 340" role="img" aria-label="Trikot">
+        <defs>
+          <linearGradient id="stoff" x1="0" x2="1"><stop offset="0" stop-color="#8d0612"/><stop offset=".28" stop-color="#d90f20"/><stop offset=".62" stop-color="#e3172a"/><stop offset="1" stop-color="#7d0510"/></linearGradient>
+          <linearGradient id="falte" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".34"/></linearGradient>
+        </defs>
+        <path id="form" class="stoff" d="M112 22 Q160 46 208 22 L262 46 Q292 62 304 104 L316 152 L262 170 L248 128 Q250 220 254 322 Q160 338 66 322 Q70 220 72 128 L58 170 L4 152 L16 104 Q28 62 58 46 Z" fill="url(#stoff)"/>
+        <path d="M112 22 Q160 46 208 22 L262 46 Q292 62 304 104 L316 152 L262 170 L248 128 Q250 220 254 322 Q160 338 66 322 Q70 220 72 128 L58 170 L4 152 L16 104 Q28 62 58 46 Z" fill="url(#falte)"/>
+        <path d="M112 22 Q160 46 208 22 L202 17 Q160 36 118 17 Z" class="bund"/>
+        <path d="M4 152 L58 170 L61 160 L6 142 Z M316 152 L262 170 L259 160 L314 142 Z" class="bund"/>
+        <path d="M72 128 Q82 220 78 324 M248 128 Q238 220 242 324" stroke="#000" stroke-opacity=".2" stroke-width="3" fill="none"/>
+        <text id="tName" x="160" y="104" text-anchor="middle"></text>
+        <text id="tNr" x="160" y="262" text-anchor="middle"></text>
+      </svg>
+    </div>
+    <p class="vor" id="vor"></p>
+    <p class="nach" id="nach"></p>
+    <p class="pointe" id="pointe" lang="en" hidden></p>
+    <button id="raus" class="knopf" type="button" hidden>Raus aufs Feld</button>
+  </section>
+
+  <section id="los" class="szene">
+    <h2 id="losTitel">Rubbel dein Los frei</h2>
+    <div class="ticket" id="ticket">
+      <div class="inhalt">
+        <p class="wett">Bundesliga, 18. Spieltag</p>
+        <p class="heim">Bayer&nbsp;04 Leverkusen</p>
+        <p class="gegen">gegen</p>
+        <p class="gast">SV&nbsp;Elversberg</p>
+        <dl>
+          <div><dt>Sonntag</dt><dd>24.01.2027</dd></div>
+          <div><dt>Anpfiff</dt><dd>17:30</dd></div>
+          <div><dt>Wo</dt><dd>BayArena</dd></div>
+          <div><dt>Wer</dt><dd>Wir zwei</dd></div>
+        </dl>
+      </div>
+      <canvas id="folie" aria-label="Rubbelfläche"></canvas>
+    </div>
+    <p class="hinweis" id="hinweis">Mit dem Finger wischen</p>
+    <button id="platz" class="knopf" type="button" hidden>Zeig mir unsere Plätze</button>
+  </section>
+
+  <section id="platzinfo" class="szene durch"><p>Block B1, Reihe 29</p><p>Plätze 38 und 39</p></section>
+
+  <section id="ende" class="szene durch">
+    <div class="unten">
+      <p class="warten">Unsere Jungs warten auf dich.</p>
+      <div class="uhr" id="uhr" role="timer"></div>
+      <button id="lesen" class="knopf" type="button">Nachricht lesen</button>
+    </div>
+  </section>
+
+  <section id="brief" class="szene" role="dialog" aria-label="Nachricht">
+    <div class="blatt" id="blatt"></div>
+    <button id="zu" class="knopf leise" type="button">Zurück ins Stadion</button>
+    <button id="nochmal" class="textknopf" type="button">Alles noch einmal erleben</button>
+    <p class="nachweis">Stadionsprecher und Fanklänge: elevenlabs.io</p>
+  </section>
+</main>
+<button id="weiter" class="knopf" type="button" hidden>Weiter</button>
+<canvas id="konfetti" aria-hidden="true"></canvas>
+<div id="blitz" aria-hidden="true"></div>
+<script src="config.js?v=9"></script>
+<script src="ton.js?v=9"></script>
+<script src="app.js?v=9"></script>
+</body>
+</html>
